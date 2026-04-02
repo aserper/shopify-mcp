@@ -9,6 +9,7 @@ import { setupTools } from "./tools/index.js";
 import "./tools/shop/index.js";
 import "./tools/products/index.js";
 import "./tools/orders/index.js";
+import "./tools/customers/index.js";
 // etc.
 
 async function main() {
