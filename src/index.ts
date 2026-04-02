@@ -15,6 +15,10 @@ import "./tools/collections/index.js";
 import "./tools/discounts/index.js";
 import "./tools/draft-orders/index.js";
 import "./tools/analytics/index.js";
+import "./tools/marketing/index.js";
+import "./tools/metafields/index.js";
+import "./tools/locations/index.js";
+import "./tools/fulfillment/index.js";
 // etc.
 
 async function main() {
