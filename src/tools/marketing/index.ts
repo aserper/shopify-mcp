@@ -1,6 +1,6 @@
 import { registerDomain } from "../index.js";
 import type { ToolDefinition, DomainModule } from "../index.js";
-import { LIST_MARKETING_EVENTS_QUERY, LIST_MARKETING_ACTIVITIES_QUERY } from "./queries.js";
+import { LIST_MARKETING_EVENTS_QUERY, LIST_MARKETING_ACTIVITIES_QUERY, CREATE_MARKETING_EVENT_MUTATION } from "./queries.js";
 import { formatSuccess, formatListResponse } from "../../utils/formatters.js";
 import { formatErrorResponse, extractGraphQLErrors } from "../../utils/errors.js";
 import { buildPaginationArgs, formatPageInfo } from "../../utils/pagination.js";
@@ -33,9 +33,7 @@ const tools: ToolDefinition[] = [
       required: ["startedAt"],
     },
     handler: async (client, args) => {
-      const query = `mutation marketingEventCreate($input: MarketingEventInput!) {
-        marketingEventCreate(input: $input) { marketingEvent { id } userErrors { field message } } }`;
-      const result = await client.query<any>(query, { input: args });
+      const result = await client.query<any>(CREATE_MARKETING_EVENT_MUTATION, { input: args });
       const error = extractGraphQLErrors(result);
       if (error) return formatErrorResponse(error);
       const data = result.data!.marketingEventCreate;

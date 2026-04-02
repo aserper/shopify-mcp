@@ -19,7 +19,6 @@ import "./tools/marketing/index.js";
 import "./tools/metafields/index.js";
 import "./tools/locations/index.js";
 import "./tools/fulfillment/index.js";
-// etc.
 
 async function main() {
   const config = await resolveAuth();

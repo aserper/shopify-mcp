@@ -63,3 +63,30 @@ export const MERGE_CUSTOMERS_MUTATION = `
     }
   }
 `;
+
+export const CUSTOMER_ADDRESS_CREATE_MUTATION = `
+  mutation customerAddressCreate($customerId: ID!, $address: MailingAddressInput!) {
+    customerAddressCreate(customerId: $customerId, address: $address) {
+      customerAddress { id }
+      userErrors { field message }
+    }
+  }
+`;
+
+export const CUSTOMER_ADDRESS_UPDATE_MUTATION = `
+  mutation customerAddressUpdate($customerId: ID!, $addressId: ID!, $address: MailingAddressInput!) {
+    customerAddressUpdate(customerId: $customerId, addressId: $addressId, address: $address) {
+      customerAddress { id }
+      userErrors { field message }
+    }
+  }
+`;
+
+export const CUSTOMER_ADDRESS_DELETE_MUTATION = `
+  mutation customerAddressDelete($customerId: ID!, $addressId: ID!) {
+    customerAddressDelete(customerId: $customerId, addressId: $addressId) {
+      deletedAddressId
+      userErrors { field message }
+    }
+  }
+`;

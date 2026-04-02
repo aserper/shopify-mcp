@@ -15,3 +15,12 @@ export const LIST_MARKETING_ACTIVITIES_QUERY = `
     }
   }
 `;
+
+export const CREATE_MARKETING_EVENT_MUTATION = `
+  mutation marketingEventCreate($input: MarketingEventInput!) {
+    marketingEventCreate(input: $input) {
+      marketingEvent { id }
+      userErrors { field message }
+    }
+  }
+`;

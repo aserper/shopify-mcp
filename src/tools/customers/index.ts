@@ -3,6 +3,7 @@ import type { ToolDefinition, DomainModule } from "../index.js";
 import {
   LIST_CUSTOMERS_QUERY, GET_CUSTOMER_QUERY, CREATE_CUSTOMER_MUTATION,
   UPDATE_CUSTOMER_MUTATION, DELETE_CUSTOMER_MUTATION, MERGE_CUSTOMERS_MUTATION,
+  CUSTOMER_ADDRESS_CREATE_MUTATION, CUSTOMER_ADDRESS_UPDATE_MUTATION, CUSTOMER_ADDRESS_DELETE_MUTATION,
 } from "./queries.js";
 import { formatSuccess, formatListResponse } from "../../utils/formatters.js";
 import { formatErrorResponse, extractGraphQLErrors, formatUserErrors } from "../../utils/errors.js";
@@ -184,16 +185,13 @@ const tools: ToolDefinition[] = [
       let variables: Record<string, unknown>;
 
       if (args.action === "add") {
-        query = `mutation customerAddressCreate($customerId: ID!, $address: MailingAddressInput!) {
-          customerAddressCreate(customerId: $customerId, address: $address) { customerAddress { id } userErrors { field message } } }`;
+        query = CUSTOMER_ADDRESS_CREATE_MUTATION;
         variables = { customerId: args.customerId, address: args.address || {} };
       } else if (args.action === "update") {
-        query = `mutation customerAddressUpdate($customerId: ID!, $addressId: ID!, $address: MailingAddressInput!) {
-          customerAddressUpdate(customerId: $customerId, addressId: $addressId, address: $address) { customerAddress { id } userErrors { field message } } }`;
+        query = CUSTOMER_ADDRESS_UPDATE_MUTATION;
         variables = { customerId: args.customerId, addressId: args.addressId, address: args.address || {} };
       } else {
-        query = `mutation customerAddressDelete($customerId: ID!, $addressId: ID!) {
-          customerAddressDelete(customerId: $customerId, addressId: $addressId) { deletedAddressId userErrors { field message } } }`;
+        query = CUSTOMER_ADDRESS_DELETE_MUTATION;
         variables = { customerId: args.customerId, addressId: args.addressId };
       }
 
