@@ -14,6 +14,7 @@ import "./tools/inventory/index.js";
 import "./tools/collections/index.js";
 import "./tools/discounts/index.js";
 import "./tools/draft-orders/index.js";
+import "./tools/analytics/index.js";
 // etc.
 
 async function main() {
