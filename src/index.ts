@@ -1,1 +1,31 @@
-// Entry point - to be implemented in Task 5
+#!/usr/bin/env node
+import { Server } from "@modelcontextprotocol/sdk/server/index.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { resolveAuth } from "./auth/index.js";
+import { ShopifyClient } from "./client/graphql.js";
+import { setupTools } from "./tools/index.js";
+
+// Domain registrations will be added as domains are implemented
+// import "./tools/products/index.js";
+// etc.
+
+async function main() {
+  const config = await resolveAuth();
+  const client = new ShopifyClient(config);
+
+  const server = new Server(
+    { name: "shopify-mcp", version: "1.0.0" },
+    { capabilities: { tools: {} } }
+  );
+
+  setupTools(server, client);
+
+  const transport = new StdioServerTransport();
+  await server.connect(transport);
+  console.error("Shopify MCP server running on stdio");
+}
+
+main().catch((error) => {
+  console.error("Fatal error:", error.message);
+  process.exit(1);
+});
