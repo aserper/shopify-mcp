@@ -7,7 +7,7 @@ import { setupTools } from "./tools/index.js";
 
 // Domain registrations
 import "./tools/shop/index.js";
-// import "./tools/products/index.js";
+import "./tools/products/index.js";
 // etc.
 
 async function main() {
