@@ -5,7 +5,8 @@ import { resolveAuth } from "./auth/index.js";
 import { ShopifyClient } from "./client/graphql.js";
 import { setupTools } from "./tools/index.js";
 
-// Domain registrations will be added as domains are implemented
+// Domain registrations
+import "./tools/shop/index.js";
 // import "./tools/products/index.js";
 // etc.
 
